@@ -66,15 +66,16 @@ h1 em {color:var(--purple);font-style:normal}
 .enhanced .examples {display:flex}
 .examples button {font-size:12px;line-height:1.4;border:1px solid #dbdbe6;background:transparent;color:#585764;padding:5px 11px;border-radius:20px}
 .examples button:hover,.examples button[aria-pressed=true] {color:#4031b9;border-color:#cbc5f8;background:#eeecff}
-.stage {position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:32px;min-width:0;height:clamp(497px,42vw,590px);padding:22px 0 42px;color:white;
+.stage {position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:32px;min-width:0;min-height:clamp(497px,42vw,590px);padding:22px 0 42px;color:white;
   background:#6557d2 url(orbit.webp) center / cover no-repeat}
-.phone {direction:inherit;position:relative;width:clamp(244px,18.85vw,275px);height:clamp(434px,34.35vw,500px);padding:5px;border-radius:39px;
+/* iPhone 16 Pro chassis, 71.5 × 149.6 mm; display, 1206 × 2622 px. */
+.phone {--case-width:clamp(220px,18vw,250px);position:relative;width:var(--case-width);aspect-ratio:715 / 1496;border-radius:calc(var(--case-width) * .155);
   background:linear-gradient(110deg,#474649 0%,#e5e2eb 7%,#7d7987 19%,#d1ced8 46%,#4d4a52 74%,#d8d7db 88%,#77717f 99%);
   box-shadow:0 0 0 1px #564d68,0 11px 10px -7px #1d153c66,7px 26px 42px -9px #1e145c77}
 .phone::before,.phone::after {content:"";position:absolute;width:2px;background:#77717e;border-radius:2px}
 .phone::before {left:-2px;top:23%;height:30px;box-shadow:0 38px #87808c}
 .phone::after {right:-2px;top:32%;height:44px}
-.screen {height:100%;border:3px solid #17151b;border-radius:34px;overflow:hidden;background:#fff;color:#16151a;display:flex;flex-direction:column}
+.screen {position:absolute;inset:1.61% 3.43%;border-radius:calc(var(--case-width) * .122);box-shadow:0 0 0 calc(var(--case-width) * .021) #17151b;overflow:hidden;background:#fff;color:#16151a;display:flex;flex-direction:column}
 .system {display:flex;align-items:center;justify-content:space-between;height:32px;min-height:32px;padding-inline:19px;position:relative;font:700 10px/1 -apple-system,Arial,sans-serif}
 .system>span {display:flex;align-items:center;gap:4px}
 .island {background:#141318;width:59px;height:16px;position:absolute;top:6px;left:50%;transform:translateX(-50%);border-radius:12px}
@@ -176,8 +177,8 @@ footer small,.developer {font-size:13px;color:var(--muted)}
   .intro {max-width:43ch;font-size:15px;margin:10px auto 0}
   .actions {margin-top:15px;gap:17px}.primary,.secondary {font-size:13px;min-height:40px}
   .examples {margin-top:11px}.examples button {font-size:11px;padding:4px 10px}
-  .stage {height:435px;border-radius:23px;padding-block:12px 36px}
-  .phone {width:clamp(232px,66vw,254px);height:386px;border-radius:33px}.screen {border-radius:28px}
+  .stage {min-height:0;border-radius:23px;padding-block:18px 38px}
+  .phone {--case-width:clamp(212px,60vw,232px)}
   .system {height:26px;min-height:26px}.island {top:4px}
   .thread {padding:10px 12px 6px}.turn {font-size:12px}[lang=ar] .turn {font-size:13px}
   .screen-head {min-height:29px}.response {margin-top:9px}
@@ -194,7 +195,7 @@ footer small,.developer {font-size:13px;color:var(--muted)}
 }
 @media(max-width:350px) {
   .shell {width:calc(100% - 24px)} nav {gap:8px} .header {gap:5px}
-  .stage {height:425px}.phone {height:378px;width:233px}.brand {font-size:20px}
+  .brand {font-size:20px}
 }
 .hero-copy h1 {font-size:clamp(38px,13.5cqw,77px);text-wrap:wrap}
 [dir=rtl] .hero-copy h1 {font-size:clamp(41px,15cqw,80px)}
