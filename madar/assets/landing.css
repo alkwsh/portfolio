@@ -1,0 +1,35 @@
+.actions {gap:8px 22px}
+.actions a,.download {min-height:46px;justify-content:center}
+.download {background:var(--purple);padding-inline:20px;box-shadow:0 4px 12px #392bf22b}
+.download:hover {background:#2619cf}
+.download bdi {white-space:nowrap}
+.research-sources {margin-top:22px;color:var(--muted);line-height:1.75;text-wrap:pretty;max-width:95ch}
+[dir=rtl] .research-sources {line-height:1.95}
+.get-app {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(28px,4vw,56px);border-radius:28px;background:#edebff;margin-bottom:clamp(36px,5vw,64px)}
+.get-app h2 {font-size:clamp(28px,3vw,42px)}
+.get-app p {margin-top:8px;color:var(--muted)}
+footer.shell {flex-wrap:wrap;padding-block:14px;row-gap:10px}
+footer.shell a.developer {min-height:44px}
+footer.shell a.developer + a {margin-inline-start:12px}
+@media(max-width:740px) {
+  .actions {gap:4px 16px}
+  .download {font-size:14px;padding-inline:15px;gap:7px}
+  .research-sources {font-size:15px}
+  .get-app {flex-direction:column;text-align:center;gap:16px;padding:30px 14px;border-radius:21px}
+  footer.shell a.developer {font-size:13px}
+}
+@media(max-width:390px) {
+  .header {gap:4px}
+  .lang .i {display:none}
+  nav {gap:9px}
+  .examples {gap:4px}
+  .examples button {padding-inline:7px}
+  footer.shell {justify-content:space-between}
+  footer.shell a.developer, footer.shell a.developer + a {margin-inline-start:0}
+}
+html[lang=en] .hero-copy h1 {letter-spacing:-.052em;font-size:clamp(36px,12.8cqw,74px)}
+html[lang=en] .actions {column-gap:14px}
+@media(min-width:741px) and (max-width:880px) {
+  html[lang=en] .actions a {font-size:13px}
+  html[lang=en] .actions .download {padding-inline:12px}
+}
